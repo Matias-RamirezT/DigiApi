@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digimon Explorer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="images/logod.png" type="image/png">
+
+
+</head>
+<body>
+  <header class="c-header">
+    <h1>Digimon Explorer</h1>
+  </header>
+
+  <aside class="c-nav">
+    <!-- Usuario eliminado, reemplazado por Informativa -->
+    <button data-action="informativa">Inicio</button>
+    <button data-action="mios">Colección</button>
+    <button data-action="aleatorio">Evolución</button>
+    <button data-action="favoritos">Favoritos</button>
+    <button data-action="lista">Lista</button>
+  </aside>
+
+  <main id="app"></main>
+
+  <!-- Scripts -->
+  <script src="js/datos.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/lista.js"></script>
+  <script src="js/detalle.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/mios.js"></script>
+  <script src="js/evolucion.js"></script>
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Mostrar Landing al inicio
+    if (typeof mostrarLanding === 'function') mostrarLanding();
+
+    document.querySelectorAll('.c-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        if (action === 'informativa') mostrarLanding();
+        if (action === 'lista') mostrarLista(window.digimones);
+        if (action === 'aleatorio') mostrarAleatorio(window.digimones);
+        if (action === 'mios') mostrarMios();
+        if (action === 'favoritos') mostrarFavoritos(window.digimones);
+      });
+    });
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
